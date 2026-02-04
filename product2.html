@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>รายละเอียดสินค้า</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	
+	<div class="navbar">
+    <div class="logo">Teen Style Shop</div>
+    <div class="menu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="categories.html">หมวดหมู่</a>
+        <a href="contact.html">ติดต่อเรา</a>
+    </div>
+    <div class="search-box">
+        <input type="text" placeholder="ค้นหาสินค้า...">
+		<a href="cart.html" class="cart-btn">🛒</a>
+    </div>
+</div>
+
+<div class="detail">
+    <img src="image/shirt2.jpg" alt="เสื้อฮู้ด">
+    <h2>เสื้อฮู้ด</h2>
+    <p>เสื้อแฟชั่นวัยรุ่น ใส่สบาย</p>
+    <p><b>ราคา:</b> 599 บาท</p>
+	<button onclick="addToCart('เสื้อฮู้ด',599,'image/shirt2.jpg')">
+        เพิ่มลงตะกร้า
+    </button>
+    <a href="index.html" class="back">⬅ กลับหน้าหลัก</a>
+</div>
+	
+<script>
+function addToCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let product = {
+        name: "เสื้อฮู้ด",
+        price: 599,
+        image: "image/shirt2.jpg"
+    };
+
+    cart.push(product);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("เพิ่มสินค้าในตะกร้าแล้ว 🛒");
+}
+</script>
+</body>
+
+</html>

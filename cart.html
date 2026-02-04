@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ตะกร้าสินค้า</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadCart()">
+
+<div class="navbar">
+    <div class="logo">Teen Style Shop</div>
+    <div class="menu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="categories.html">หมวดหมู่</a>
+        <a href="contact.html">ติดต่อเรา</a>
+    </div>
+</div>
+
+<div class="cart-container">
+    <h2>🛒 ตะกร้าสินค้า</h2>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+        รวมทั้งหมด: <span id="total">0</span> บาท
+    </div>
+	<button class="checkout-btn" onclick="fakeCheckout()">
+    สั่งซื้อสินค้า
+</button>
+
+</div>
+
+<script>
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let list = document.getElementById("cart-items");
+    let total = 0;
+
+    list.innerHTML = "";
+
+    if (cart.length === 0) {
+        list.innerHTML = "<p>ยังไม่มีสินค้าในตะกร้า</p>";
+        document.getElementById("total").innerText = "0";
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        list.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.image}">
+                <div>
+                    <h4>${item.name}</h4>
+                    <p>${item.price} บาท</p>
+                    <button onclick="removeItem(${index})">ลบ</button>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+</script>
+</body>
+</html>
